@@ -1,0 +1,30 @@
+{
+  "name": "google-consent-mode-v2-gcd-gcs-decoder",
+  "version": "1.0.0",
+  "description": "Zero-dependency Google Consent Mode v2 gcd & gcs parameter decoder, IAB TCF v2.2 & CMP signature dictionary, and DSGVO / GDPR pre-consent cookie & Google Fonts leak reference.",
+  "main": "decode-consent-mode-v2.js",
+  "scripts": {
+    "test": "node test.js"
+  },
+  "keywords": [
+    "google-consent-mode-v2",
+    "gcd-decoder",
+    "gcs-parameter",
+    "ga4",
+    "gtm",
+    "dsgvo",
+    "gdpr",
+    "iab-tcf-v2",
+    "cookiebot",
+    "usercentrics",
+    "iubenda",
+    "consent-mode-pruefer"
+  ],
+  "author": "LaunchFast Technologies (https://launchfastinco.com/consentradar/)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/francis-lhj1994/google-consent-mode-v2-gcd-gcs-decoder.git"
+  },
+  "homepage": "https://launchfastinco.com/consentradar/"
+}

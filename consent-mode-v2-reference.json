@@ -1,0 +1,125 @@
+{
+  "version": "2026.12",
+  "documentation": "https://launchfastinco.com/consentradar/",
+  "coreV2Signals": [
+    "ad_storage",
+    "analytics_storage",
+    "ad_user_data",
+    "ad_personalization"
+  ],
+  "extendedSignals": [
+    "functionality_storage",
+    "personalization_storage",
+    "security_storage"
+  ],
+  "gcsCodes": {
+    "G100": {
+      "ad_storage": "denied",
+      "analytics_storage": "denied",
+      "description": "Both advertising and analytics storage denied (expected pre-consent baseline in EEA/UK/CH)."
+    },
+    "G101": {
+      "ad_storage": "denied",
+      "analytics_storage": "granted",
+      "description": "Analytics storage granted; advertising storage denied."
+    },
+    "G110": {
+      "ad_storage": "granted",
+      "analytics_storage": "denied",
+      "description": "Advertising storage granted; analytics storage denied."
+    },
+    "G111": {
+      "ad_storage": "granted",
+      "analytics_storage": "granted",
+      "description": "Full consent granted for both advertising and analytics storage."
+    },
+    "G1--": {
+      "ad_storage": "unset",
+      "analytics_storage": "unset",
+      "description": "Consent Mode signals not initialized before Google tag fired."
+    }
+  },
+  "gcdLetterMap": {
+    "l": {
+      "default": "unset",
+      "update": "unset",
+      "effective": "unset",
+      "meaning": "Signal not configured in default or update command (missing Consent Mode v2 signal)."
+    },
+    "p": {
+      "default": "denied",
+      "update": "unset",
+      "effective": "denied",
+      "meaning": "Default set to 'denied', no user update yet (compliant pre-banner baseline)."
+    },
+    "q": {
+      "default": "denied",
+      "update": "denied",
+      "effective": "denied",
+      "meaning": "Default 'denied' and user clicked 'Reject All' (update 'denied')."
+    },
+    "r": {
+      "default": "denied",
+      "update": "granted",
+      "effective": "granted",
+      "meaning": "Default 'denied' and user clicked 'Accept' (update 'granted')."
+    },
+    "t": {
+      "default": "granted",
+      "update": "unset",
+      "effective": "granted",
+      "meaning": "Default set to 'granted' on initial load (GDPR/DSGVO violation in EEA if prior to consent)."
+    },
+    "u": {
+      "default": "granted",
+      "update": "denied",
+      "effective": "denied",
+      "meaning": "Default 'granted', later updated to 'denied'."
+    },
+    "v": {
+      "default": "granted",
+      "update": "granted",
+      "effective": "granted",
+      "meaning": "Both default and update set to 'granted'."
+    },
+    "m": {
+      "default": "unset",
+      "update": "denied",
+      "effective": "denied",
+      "meaning": "No default command fired; update command set to 'denied'."
+    },
+    "n": {
+      "default": "unset",
+      "update": "granted",
+      "effective": "granted",
+      "meaning": "No default command fired; update command set to 'granted'."
+    }
+  },
+  "certifiedCmps": [
+    { "name": "Usercentrics", "regionFocus": "DACH / Enterprise EU", "markers": ["usercentrics.eu", "app.usercentrics.", "uc-UI"] },
+    { "name": "Cookiebot", "regionFocus": "Global / EU", "markers": ["cookiebot.com", "CybotCookiebotDialog"] },
+    { "name": "Iubenda", "regionFocus": "Italy / EU", "markers": ["cdn.iubenda.com", "_iub_cs", "iubenda-cs-banner"] },
+    { "name": "Borlabs Cookie", "regionFocus": "DACH WordPress", "markers": ["borlabs-cookie", "BorlabsCookie"] },
+    { "name": "Real Cookie Banner", "regionFocus": "DACH WordPress", "markers": ["real-cookie-banner", "real_cookie_banner"] },
+    { "name": "OneTrust", "regionFocus": "Enterprise Global", "markers": ["cookielaw.org", "onetrust.com", "otSDKStub"] },
+    { "name": "Axeptio", "regionFocus": "France / CNIL", "markers": ["static.axept.io", "axeptioSettings"] },
+    { "name": "Didomi", "regionFocus": "France / Enterprise Publishers", "markers": ["privacy-center.org", "didomi.io"] },
+    { "name": "Complianz", "regionFocus": "Netherlands / WordPress EU", "markers": ["complianz-gdpr", "cmplz-cookiebanner"] },
+    { "name": "CookieYes", "regionFocus": "SMB / Shopify / WP", "markers": ["cookieyes.com", "cky-consent-container"] },
+    { "name": "Consentmanager.net", "regionFocus": "DACH / Sweden / IAB TCF", "markers": ["consentmanager.net", "cmpbox"] }
+  ],
+  "dsgvoPreConsentRisks": [
+    {
+      "id": "google_fonts_remote",
+      "hosts": ["fonts.googleapis.com", "fonts.gstatic.com"],
+      "reference": "LG München I, Urteil vom 20.01.2022, Az. 3 O 17493/20",
+      "remediation": "Self-host WOFF2 font files locally under your own origin."
+    },
+    {
+      "id": "unblocked_marketing_cookies",
+      "cookies": ["_fbp", "_fbc", "_ttp", "_gcl_au", "_uetsid", "_uetvid", "_kla_id", "IDE", "cto_bundle"],
+      "reference": "GDPR Art. 6(1)(a), TTDSG / TDDDG § 25, Google EU User Consent Policy",
+      "remediation": "Gate all advertising tags behind ad_storage='granted' and ad_user_data='granted'."
+    }
+  ]
+}
