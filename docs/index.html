@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Google Consent Mode v2 gcd &amp; gcs Parameter Decoder + DSGVO / GDPR Audit Reference</title>
+  <meta name="description" content="Open-source Google Consent Mode v2 gcd (13p3p3p3p5, 13r3r3r3r5) &amp; gcs (G100, G111) live parameter decoder, IAB TCF v2.2 CMP reference, and DSGVO pre-consent cookie &amp; Google Fonts checklist." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://francis-lhj1994.github.io/google-consent-mode-v2-gcd-gcs-decoder/" />
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #060914; color: #f1f5f9; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.6; }
+    .wrap { max-width: 1020px; margin: 0 auto; padding: 40px 20px 64px; }
+    .pill { display: inline-block; background: rgba(99,102,241,0.16); color: #a5b4fc; border: 1px solid rgba(99,102,241,0.45); border-radius: 999px; padding: 4px 12px; font-size: 12px; font-weight: 700; }
+    h1 { font-size: 33px; line-height: 1.2; margin: 14px 0 12px; }
+    h2 { font-size: 22px; margin: 34px 0 12px; color: #a5b4fc; }
+    p, li { color: #cbd5e1; }
+    a { color: #38bdf8; }
+    code { background: #1e293b; padding: 2px 6px; border-radius: 5px; color: #e2e8f0; font-size: 13px; }
+    .cta-bar { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 28px; }
+    .btn { display: inline-block; text-decoration: none; font-weight: 700; padding: 11px 18px; border-radius: 9px; font-size: 14px; cursor: pointer; }
+    .btn-primary { background: #4f46e5; color: #fff; border: 1px solid #6366f1; }
+    .btn-sec { background: #1e293b; color: #f1f5f9; border: 1px solid #334155; }
+    .box { background: #0f172a; border: 1px solid #334155; border-radius: 12px; padding: 20px; margin-bottom: 24px; }
+    .dec-input { width: 100%; background: #03050c; color: #f8fafc; border: 1px solid #6366f1; border-radius: 9px; padding: 12px 14px; font-size: 15px; margin-bottom: 10px; font-family: ui-monospace, Consolas, monospace; }
+    .out-item { background: #03050c; border: 1px solid #1e293b; border-radius: 8px; padding: 9px 12px; margin-top: 8px; font-size: 13.5px; font-weight: 600; }
+    .tbl-wrap { overflow-x: auto; border: 1px solid #1e293b; border-radius: 12px; }
+    table { width: 100%; border-collapse: collapse; background: #0f172a; font-size: 13.5px; }
+    th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid #1e293b; }
+    th { background: #03050c; color: #a5b4fc; text-transform: uppercase; font-size: 11.5px; }
+    .links-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-top: 16px; }
+    .card { background: #0f172a; border: 1px solid #1e293b; border-radius: 10px; padding: 16px; }
+    .card strong { display: block; margin-bottom: 5px; color: #f8fafc; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <span class="pill">Google Consent Mode v2 • GA4 / sGTM gcd &amp; gcs Decoder • DSGVO / GDPR • MIT License</span>
+    <h1>Google Consent Mode v2 <code>gcd</code> &amp; <code>gcs</code> Parameter Decoder &amp; Reference</h1>
+    <p>
+      Interactive client-side decoder and lookup dictionary for verifying all four mandatory <strong>Google Consent Mode v2</strong> signals
+      (<code>ad_storage</code>, <code>analytics_storage</code>, <code>ad_user_data</code>, <code>ad_personalization</code>) on outgoing GA4, Google Ads, and sGTM <code>/g/collect</code> beacons.
+    </p>
+
+    <div class="cta-bar">
+      <a class="btn btn-primary" href="https://launchfastinco.com/consentradar/">Open Live Domain Pre-Consent Scanner (ConsentRadar) →</a>
+      <a class="btn btn-sec" href="https://launchfastinco.com/consentradar/google-consent-mode-v2-pruefer">GCM v2 Prüfer (Deutsch)</a>
+      <a class="btn btn-sec" href="https://github.com/francis-lhj1994/google-consent-mode-v2-gcd-gcs-decoder">View Source on GitHub</a>
+    </div>
+
+    <div class="box">
+      <strong style="display:block;margin-bottom:8px;">Instant Local <code>gcd</code> / <code>gcs</code> / GA4 URL Decoder:</strong>
+      <input id="decIn" class="dec-input" type="text" value="https://region1.google-analytics.com/g/collect?v=2&amp;gcs=G100&amp;gcd=13p3p3p3p5" aria-label="gcd or gcs string" />
+      <button id="decBtn" class="btn btn-primary" type="button">Decode Signal States</button>
+      <div id="decOut"></div>
+    </div>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th>gcd Letter</th><th>default</th><th>update</th><th>Effective</th><th>Audit Interpretation (DSGVO / EEA)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>l</code></td><td>unset</td><td>unset</td><td>unset</td><td>Signal never initialized (missing v2 if on positions 3–4)</td></tr>
+          <tr><td><code>p</code></td><td>denied</td><td>unset</td><td>denied</td><td>✓ Compliant pre-consent default before banner click</td></tr>
+          <tr><td><code>q</code></td><td>denied</td><td>denied</td><td>denied</td><td>✓ Visitor clicked Reject All (default &amp; update denied)</td></tr>
+          <tr><td><code>r</code></td><td>denied</td><td>granted</td><td>granted</td><td>✓ Visitor clicked Accept All (default denied → update granted)</td></tr>
+          <tr><td><code>t</code></td><td>granted</td><td>unset</td><td>granted</td><td>✕ Critical GDPR/DSGVO violation: default 'granted' on initial load</td></tr>
+          <tr><td><code>u</code> / <code>v</code></td><td>granted</td><td>denied / granted</td><td>denied / granted</td><td>Initialized as granted prior to update</td></tr>
+          <tr><td><code>m</code> / <code>n</code></td><td>unset</td><td>denied / granted</td><td>denied / granted</td><td>Update fired without prior default initialization</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Multilingual Consent Mode v2 &amp; GDPR / DSGVO Scanners</h2>
+    <div class="links-grid">
+      <div class="card">
+        <strong><a href="https://launchfastinco.com/consentradar/google-consent-mode-v2-pruefer">Google Consent Mode v2 Prüfer (DE) →</a></strong>
+        <span>Prüfe <code>ad_user_data</code>, <code>ad_personalization</code>, Basic vs. Advanced Mode &amp; IAB TCF v2.2.</span>
+      </div>
+      <div class="card">
+        <strong><a href="https://launchfastinco.com/consentradar/dsgvo-cookie-und-google-fonts-scanner">DSGVO Cookie &amp; Google Fonts Scanner →</a></strong>
+        <span>Erkenne externe Google Fonts (LG München Az. 3 O 17493/20) &amp; Vorab-Tracker.</span>
+      </div>
+      <div class="card">
+        <strong><a href="https://launchfastinco.com/consentradar/verifica-google-consent-mode-v2-gdpr">Verifica Consent Mode v2 &amp; GDPR (IT) →</a></strong>
+        <span>Controllo cookie pre-consenso, Iubenda/Cookiebot e Linee Guida Garante Privacy.</span>
+      </div>
+      <div class="card">
+        <strong><a href="https://launchfastinco.com/consentradar/google-consent-mode-v2-checker">Google Consent Mode v2 Checker (EN) →</a></strong>
+        <span>Audit GA4/sGTM <code>gcs</code> &amp; <code>gcd</code> beacons and pre-consent marketing cookies.</span>
+      </div>
+    </div>
+  </div>
+  <script>
+    var MAP = {
+      l: "unset (not configured — missing v2 signal if on ad_user_data / ad_personalization)",
+      p: "default=denied, update=unset (Compliant pre-banner baseline ✓)",
+      q: "default=denied, update=denied (Rejected All ✓)",
+      r: "default=denied -> update=granted (Accepted All ✓)",
+      t: "default=granted (CRITICAL GDPR/DSGVO violation before consent!)",
+      u: "default=granted -> update=denied",
+      v: "default=granted, update=granted",
+      m: "default=unset, update=denied",
+      n: "default=unset, update=granted"
+    };
+    function decodeNow() {
+      var raw = (document.getElementById("decIn").value || "").trim();
+      var out = document.getElementById("decOut");
+      out.innerHTML = "";
+      var gcsM = raw.match(/gcs=([^&\s]+)/i);
+      var gcdM = raw.match(/gcd=([^&\s]+)/i);
+      var gcs = gcsM ? gcsM[1] : (/^G1[01-]{2}$/i.test(raw) ? raw : "");
+      var gcd = gcdM ? gcdM[1] : (!gcs ? raw : "");
+      var lines = [];
+      if (gcs && /^G1[01-]{2}$/i.test(gcs)) {
+        var mc = function(c){ return c === "1" ? "granted" : c === "0" ? "denied" : "unset"; };
+        lines.push("gcs=" + gcs.toUpperCase() + " → ad_storage: " + mc(gcs[2]) + " | analytics_storage: " + mc(gcs[3]));
+      }
+      if (gcd && /^\d{2}[a-z]\d[a-z]\d[a-z]\d[a-z]/i.test(gcd)) {
+        var re = /([a-z])(\d+)/gi, pairs = [], m;
+        var body = gcd.slice(2);
+        while ((m = re.exec(body)) !== null) pairs.push(m[1].toLowerCase());
+        var sigs = ["ad_storage", "analytics_storage", "ad_user_data", "ad_personalization"];
+        for (var i = 0; i < 4 && i < pairs.length; i++) {
+          lines.push(sigs[i] + " ('" + pairs[i] + "'): " + (MAP[pairs[i]] || pairs[i]));
+        }
+      }
+      if (!lines.length) lines.push("Enter a valid gcs (e.g. G100), gcd (e.g. 13p3p3p3p5), or /g/collect URL.");
+      for (var j = 0; j < lines.length; j++) {
+        var d = document.createElement("div");
+        d.className = "out-item";
+        d.textContent = lines[j];
+        out.appendChild(d);
+      }
+    }
+    document.getElementById("decBtn").addEventListener("click", decodeNow);
+    decodeNow();
+  </script>
+</body>
+</html>
